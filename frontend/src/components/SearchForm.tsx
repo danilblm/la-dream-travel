@@ -23,6 +23,20 @@ interface Props {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+// Transforme un texte libre en code IATA :
+// "Marseille (MRS)" -> "MRS", "marseille" -> "MRS", "mrs" -> "MRS", "xyz" -> "XYZ"
+const resolveAirportCode = (text: string) => {
+  const clean = text.trim();
+  const codeInParentheses = clean.match(/\(([A-Za-z]{3})\)\s*$/);
+  if (codeInParentheses) return codeInParentheses[1].toUpperCase();
+
+  const lower = clean.toLowerCase();
+  const airport = AIRPORTS.find((a) => a.code.toLowerCase() === lower || a.city.toLowerCase() === lower);
+  if (airport) return airport.code;
+
+  return clean.toUpperCase(); // code hors liste (la validation vérifie qu'il fait 3 lettres)
+};
+
 // Champ aéroport : on peut choisir dans la liste ou taper un code IATA.
 // autoHighlight + autoSelect : en quittant le champ, la 1re suggestion est choisie
 // (taper "nice" ou "nce" puis Tab sélectionne Nice).
@@ -39,8 +53,9 @@ const AirportField = ({ label, value, onChange }: { label: string; value: string
         <strong style={{ width: 48 }}>{option.code}</strong> {option.city} – {option.name}
       </li>
     )}
-    // Texte libre (aéroport hors liste) : on garde le texte en majuscules, la validation vérifie le format
-    onChange={(_, option) => onChange(typeof option === "string" ? option.trim().toUpperCase() : option?.code || "")}
+    // En quittant le champ, MUI peut renvoyer le texte affiché ("Marseille (MRS)") au lieu de l'option :
+    // on le reconvertit toujours en code IATA
+    onChange={(_, option) => onChange(typeof option === "string" ? resolveAirportCode(option) : option?.code || "")}
     renderInput={(params) => <TextField {...params} label={label} required />}
   />
 );
