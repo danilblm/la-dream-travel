@@ -1,0 +1,31 @@
+{
+  "name": "la-dream-travel-backend",
+  "version": "1.0.0",
+  "description": "API - recherche de vols (exo 1) et gestion des réservations + Stripe (exo 2)",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "nodemon",
+    "start": "ts-node ./src/index.ts",
+    "test": "jest --runInBand --forceExit",
+    "reset": "ts-node ./src/scripts/resetDemo.ts"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "mongoose": "^8.24.15",
+    "stripe": "^23.3.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.25",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.12",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.14",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
